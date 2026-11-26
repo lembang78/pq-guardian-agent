@@ -1,5 +1,7 @@
 # PQ Guardian Agent
 
+![PQ Guardian Agent cover](docs/cover.png)
+
 Track: Post-Quantum AI Agents (Advanced A), QoreChain Developer Fest, Build Before Q-Day.
 Network: QoreChain Diana testnet only. Throwaway testnet accounts only.
 
