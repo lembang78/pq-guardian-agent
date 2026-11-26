@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+node_modules/
+out/
+cache/
+broadcast/
+*.key
+*.pem
+recovery*.txt
+mnemonic*.txt
+.DS_Store
