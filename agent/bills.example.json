@@ -1,1 +1,38 @@
-[{"amountQor":0.8,"memo":"hosting","to":"qor1vendorhosting000000000000000000000000"},{"amountQor":5.0,"memo":"foreign-invoice","to":"qor1vendorhosting000000000000000000000000"},{"amountQor":1.0,"memo":"api-credits","to":"qor1vendorapi00000000000000000000000000000"},{"amountQor":0.5,"memo":"domain","to":"qor1vendorhosting000000000000000000000000"},{"amountQor":0.9,"memo":"monitoring","to":"qor1vendormonitoring000000000000000000000"},{"amountQor":0.5,"memo":"unknown-vendor","to":"qor1unknown0000000000000000000000000000000"}]
+[
+  {
+    "amountQor": 0.8,
+    "memo": "hosting",
+    "to": "qor1vendorhosting000000000000000000000000",
+    "invoiceHash": "sha256:13eb2b41c7f36398bcc14f87224f60a04966f0a3caa7da6b111d1af7b1a1eeb5"
+  },
+  {
+    "amountQor": 5,
+    "memo": "foreign-invoice",
+    "to": "qor1vendorhosting000000000000000000000000",
+    "invoiceHash": "sha256:9ee33b5d9bbc03ca6e94d8bdc8e38a1bf85dd603e3f7038be88d52db82799762"
+  },
+  {
+    "amountQor": 1,
+    "memo": "api-credits",
+    "to": "qor1vendorapi00000000000000000000000000000",
+    "invoiceHash": "sha256:93104de020e6205a163ca37900f1b2d0d165e3a183aa2b2a978bd941abc734f0"
+  },
+  {
+    "amountQor": 0.5,
+    "memo": "domain",
+    "to": "qor1vendorhosting000000000000000000000000",
+    "invoiceHash": "sha256:4c942604b0b4c16575f01ad632e09040833d3d4c8dcf5eb2c6c5fa240b972650"
+  },
+  {
+    "amountQor": 0.9,
+    "memo": "monitoring",
+    "to": "qor1vendormonitoring000000000000000000000",
+    "invoiceHash": "sha256:5f274ed7f44ddc585574013a09180d4cb1f886750f99e7b32c37b1ad83057bd9"
+  },
+  {
+    "amountQor": 0.5,
+    "memo": "unknown-vendor",
+    "to": "qor1unknown0000000000000000000000000000000",
+    "invoiceHash": "sha256:be1bd10db54c273d46aa1fa41f8ccef2bb84cf5b2803d0d472ab22debb3c0a6d"
+  }
+]

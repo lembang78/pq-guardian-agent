@@ -9,6 +9,6 @@ Scope: PQ Guardian Agent on QoreChain Diana testnet. Throwaway testnet accounts 
 | Prompt injection against the agent | Can craft payment requests | Daily limit per day | Value and daily limits enforced on chain, vendor allowlist checked before signing, memo hash binds payment to invoice |
 | Gas wallet leaked | Can submit requests and pay fees | Gas balance only | Gas wallet never holds owner funds |
 | Scoped window left open | Wider EVM lane surface while open | Window transaction and value limits | Short scoped windows, check window status before and after use |
-| Guardian key rotation missed | Vault follows a stale guardian | Vault funds until rotation is proven | Guardian key read from chain state, rotation test required |
+| Guardian key rotation missed | Vault follows a stale guardian | Vault funds until rotation is proven | Guardian key read from chain state on every withdrawal; rotation covered by `test_guardianKeyRotationIsFollowed` (old signature fails, new signature succeeds) |
 
 Open questions to confirm at Workshop 4: native on chain target limits, the official definition of authenticated messaging, and rules for work built during the fest.

@@ -9,7 +9,7 @@ Enforcement is layered and stated honestly: the documented SpendingRule has no r
 
 ## Status
 
-Scaffold created 26 Nov 2026 from the project blueprint. The vault contract and the agent chain integration are skeletons to be wired to the official Workshop 2 example. The local bill checker in `agent/agent.mjs` runs today and simulates the demo payment sequence against the allowlist and limits.
+Built 26 Nov 2026 from the project blueprint. The vault is wired to the QoreChain pqcVerify and pqcKeyStatus precompiles following the official Workshop 2 example, with original zero guards and rotation tests. Foundry tests pass 12 of 12 locally (8 adapted from the official example, 4 original). The agent checker enforces the vendor allowlist, invoice memo hash, and demo limits locally with 5 passing selftest cases. The read-only verifier in `scripts/verify-demo.mjs` checks demo transaction hashes against the public testnet REST endpoint. Still to do with funded throwaway testnet accounts: Workshop 1 hybrid transaction, agent link and pay on Diana, vault deploy and withdrawal, revoke, and the recorded demo. No testnet deployment is claimed yet.
 
 ## Architecture
 
@@ -21,9 +21,9 @@ Three keys, three roles:
 
 Components:
 
-- `contracts/src/QDayVault.sol`: vault skeleton. Withdrawals must be wired to ML-DSA-87 verification through the chain pqcVerify precompile, following the official Workshop 2 vault example.
-- `agent/agent.mjs`: bill paying agent CLI skeleton with a working local bill checker. Chain signing and submission follow the official Workshop 2 agent example.
-- `scripts/verify-demo.mjs`: verification helper skeleton for checking post quantum status of demo transactions.
+- `contracts/src/QDayVault.sol`: ML-DSA-87 guardian vault. Withdrawals verify the guardian signature through the pqcVerify precompile (0xa01) against the key read from pqcKeyStatus (0xa02) on every withdrawal, so on-chain key rotation is followed automatically. Based on the official Workshop 2 vault example (Apache-2.0, credited in the file) with original zero guards. Tests in `contracts/test/QDayVault.t.sol`, deploy script in `contracts/script/QDayVault.s.sol`.
+- `agent/agent.mjs`: bill paying agent CLI with a working local checker (allowlist, invoice hash, limits) and selftest. Chain signing and submission follow the official Workshop 2 agent example and need funded testnet accounts.
+- `scripts/verify-demo.mjs`: read-only verifier. Fetches each demo transaction from the public testnet REST endpoint and prints code, PQCHybridSignature presence, and pqc_hybrid_verify status.
 
 ## Demo flow
 
@@ -40,9 +40,12 @@ Components:
 
 ```bash
 node agent/agent.mjs check agent/bills.example.json agent/vendors.allowlist.json
+node agent/agent.mjs selftest
+node scripts/verify-demo.mjs --selftest
+forge test
 ```
 
-The checker validates bills against the vendor allowlist, the per payment limit, and the daily limit, and prints a paid or refused line per bill. It is a local simulation only. Real refusals must come from the chain.
+The checker validates bills against the vendor allowlist, the invoice memo hash (`sha256` of `to|amountQor|memo`), the per payment limit, and the daily limit, and prints a paid or refused line per bill. It is a local simulation only. Real refusals must come from the chain. `forge test` needs Foundry and runs the vault suite against mocked precompiles; the real precompiles run on Diana testnet.
 
 ## Testnet addresses and transactions
 
@@ -52,6 +55,8 @@ Recorded in `docs/addresses.md` as the build progresses. No secrets are stored i
 
 Built during QoreChain Developer Fest. Official QoreChain kits, SDKs, and Workshop examples are credited here and in the code they inform: https://github.com/qorechain/build-before-qday
 
+The vault contract, its first eight tests, and the deploy script are adapted from the official Workshop 2 example `01-qday-vault` (Apache-2.0) with original extensions marked in the files. `lib/forge-std` is the Foundry test library under its own licenses.
+
 ## License
 
-MIT. See `LICENSE`.
+MIT for original work in this repository. See `LICENSE`. Files adapted from the official QoreChain example keep their Apache-2.0 headers.
