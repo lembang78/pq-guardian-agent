@@ -3,7 +3,9 @@
 Track: Post-Quantum AI Agents (Advanced A), QoreChain Developer Fest, Build Before Q-Day.
 Network: QoreChain Diana testnet only. Throwaway testnet accounts only.
 
-PQ Guardian Agent is an operations bill paying agent for a small team or DAO. The agent can only pay allowlisted vendors inside limits enforced on chain, while larger funds sit in a vault that only releases with a post quantum ML-DSA-87 guardian signature. A leaked classical key or a compromised agent server cannot drain the treasury.
+PQ Guardian Agent is an operations bill paying agent for a small team or DAO. The agent pays allowlisted vendors inside value, daily, and expiry limits enforced on chain, while larger funds sit in a vault that only releases with a post quantum ML-DSA-87 guardian signature. A leaked classical key or a compromised agent server cannot drain the treasury.
+
+Enforcement is layered and stated honestly: the documented SpendingRule has no recipient allowlist field, so the vendor allowlist is checked by the agent before signing, the recipient is bound inside the signed bytes so a relayer cannot redirect a payment, and the on chain value, daily, and expiry limits are the backstop.
 
 ## Status
 
