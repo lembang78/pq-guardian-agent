@@ -2,37 +2,37 @@
   {
     "amountQor": 0.8,
     "memo": "hosting",
-    "to": "qor1vendorhosting000000000000000000000000",
-    "invoiceHash": "sha256:13eb2b41c7f36398bcc14f87224f60a04966f0a3caa7da6b111d1af7b1a1eeb5"
+    "to": "qor1f3lkp68cgpw2syl2aw82g2tdewr7y2743jf2tg",
+    "invoiceHash": "sha256:4a4cb213a344d634c483e6967acbc15e51fbba30aa9f68c287aa9dea98277dcf"
   },
   {
     "amountQor": 5,
     "memo": "foreign-invoice",
-    "to": "qor1vendorhosting000000000000000000000000",
-    "invoiceHash": "sha256:9ee33b5d9bbc03ca6e94d8bdc8e38a1bf85dd603e3f7038be88d52db82799762"
+    "to": "qor1f3lkp68cgpw2syl2aw82g2tdewr7y2743jf2tg",
+    "invoiceHash": "sha256:d208e4f66264ce22a5e1c404ee1b50ac2ec4377379cf78352cc9ea8552eec44d"
   },
   {
     "amountQor": 1,
     "memo": "api-credits",
-    "to": "qor1vendorapi00000000000000000000000000000",
-    "invoiceHash": "sha256:93104de020e6205a163ca37900f1b2d0d165e3a183aa2b2a978bd941abc734f0"
+    "to": "qor1u6dqgz3ry66azdvluzzjgsh850tus7t676zt7x",
+    "invoiceHash": "sha256:89346669f4d827062118de206a590765b7efc171f06ce94fd00f5c1190a9931b"
   },
   {
     "amountQor": 0.5,
     "memo": "domain",
-    "to": "qor1vendorhosting000000000000000000000000",
-    "invoiceHash": "sha256:4c942604b0b4c16575f01ad632e09040833d3d4c8dcf5eb2c6c5fa240b972650"
+    "to": "qor1f3lkp68cgpw2syl2aw82g2tdewr7y2743jf2tg",
+    "invoiceHash": "sha256:5daa7fe97991e6d8d32368521dada6e30d671ad466b7942478efb6516bcb38ac"
   },
   {
     "amountQor": 0.9,
     "memo": "monitoring",
-    "to": "qor1vendormonitoring000000000000000000000",
-    "invoiceHash": "sha256:5f274ed7f44ddc585574013a09180d4cb1f886750f99e7b32c37b1ad83057bd9"
+    "to": "qor1cu5hfqh38j986xlhpy69yx8h4q8s7nr0hcycdn",
+    "invoiceHash": "sha256:d668d7cc08f31a5eb310c12cc7d9ee012ddf49434133d2651db824606ccc398c"
   },
   {
     "amountQor": 0.5,
     "memo": "unknown-vendor",
-    "to": "qor1unknown0000000000000000000000000000000",
-    "invoiceHash": "sha256:be1bd10db54c273d46aa1fa41f8ccef2bb84cf5b2803d0d472ab22debb3c0a6d"
+    "to": "qor12k9tjsxp33u8lpkhdmnanrfha8gnypkyze8yuf",
+    "invoiceHash": "sha256:6dcb41cb9d1fa81b35125d30e33f991893b1df21384a8e7da8c2d73d9995f5e5"
   }
 ]

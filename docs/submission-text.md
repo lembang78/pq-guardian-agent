@@ -140,13 +140,17 @@ node agent/agent.mjs revoke
 - Repository: https://github.com/lembang78/pq-guardian-agent
 - Video (max 3 minutes): [video URL]
 - Cover image: docs/cover.png in the repository
-- Owner testnet address (qor1): [ISI]
-- Owner EVM address (0x): [ISI]
-- Gas wallet (qor1): [ISI]
-- Agent key identifier (public only): [ISI]
-- QDayVault (0x): [ISI]
-- Key transactions: link [HASH], paid [HASH], refused per-payment [HASH],
-  refused daily [HASH], vault withdraw [HASH], revoke [HASH]
+- Owner testnet address (qor1): qor1hvk58md7uj4au252xzye5peyxgm74x6px5j742
+- Owner EVM address (0x): 0xbB2D43edBee4Abde2A8A30899A07243237ea9B41
+- Gas wallet (qor1): qor1pq4ex4ngurgm647uv9zv78meukf52rvuk2cypm
+- Agent key identifier (public only): ed25519 af3b8753c12d5577... (revoked after the demo run)
+- QDayVault (0x): 0x2566FCCD411847100C667D85D5AeBa195F722027
+- Key transactions: link 63E757E9193BE4C7315D4C317A462A4AA49EC834D61D6F6AC2283B126D131FE5,
+  paid A09C96EC9DD9B8E530A7BB96D2C9762140688AD802577D7B2F49F112B519D5FC,
+  refused per-payment E63C126EF2A5EFA0890BFF2493EB5D312CB58FE0DC508A1FFBC1FCE248E6B372,
+  refused daily 4AFCD799B2EC0CCC3CDCFD1D4D7FF0F6C46937554C5246B6C90F4A6C9249E8B4,
+  vault withdraw 0x7655fecc3fad349705473de0835ab78c9eda139279d4a58951e05b5d4607955a,
+  revoke 1AE7B1AE6C72F4D559AF23699C411C24E99127C42559B4F0672FA77FE7397D43
 
 Full evidence table: docs/addresses.md in the repository.
 
