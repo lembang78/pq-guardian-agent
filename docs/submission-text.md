@@ -137,7 +137,7 @@ node agent/agent.mjs revoke
 
 ## Links and addresses (fill after the funded run)
 
-- Repository: [public GitHub URL]
+- Repository: https://github.com/lembang78/pq-guardian-agent
 - Video (max 3 minutes): [video URL]
 - Cover image: docs/cover.png in the repository
 - Owner testnet address (qor1): [ISI]
