@@ -9,7 +9,7 @@ Enforcement is layered and stated honestly: the documented SpendingRule has no r
 
 ## Status
 
-Built 26 Nov 2026 from the project blueprint. The vault is wired to the QoreChain pqcVerify and pqcKeyStatus precompiles following the official Workshop 2 example, with original zero guards and rotation tests. Foundry tests pass 12 of 12 locally (8 adapted from the official example, 4 original). The agent checker enforces the vendor allowlist, invoice memo hash, and demo limits locally with 5 passing selftest cases. The read-only verifier in `scripts/verify-demo.mjs` checks demo transaction hashes against the public testnet REST endpoint. Still to do with funded throwaway testnet accounts: Workshop 1 hybrid transaction, agent link and pay on Diana, vault deploy and withdrawal, revoke, and the recorded demo. No testnet deployment is claimed yet.
+Built 26 Nov 2026 from the project blueprint. The vault is wired to the QoreChain pqcVerify and pqcKeyStatus precompiles following the official Workshop 2 example, with original zero guards and rotation tests. Foundry tests pass 12 of 12 locally (8 adapted from the official example, 4 original). The agent chain integration is ported from the official Workshop 2 agent example with original allowlist and invoice-hash layers: `init`, `owner-init`, `whoami`, `balance`, `register`, `link`, `rules`, `pay`, `run`, and `revoke` are implemented, smoke-tested without funds (key creation with 0600 files, live balance reads, graceful faucet errors, agent-side refusals), and the local checker passes 7 selftest cases. The read-only verifier in `scripts/verify-demo.mjs` checks demo transaction hashes against the public testnet REST endpoint. Still to do with funded throwaway testnet accounts: Workshop 1 hybrid transaction, register and link on Diana, agent payments refused by the chain, vault deploy and withdrawal, revoke, and the recorded demo. No funded testnet transaction is claimed yet.
 
 ## Architecture
 
@@ -22,7 +22,7 @@ Three keys, three roles:
 Components:
 
 - `contracts/src/QDayVault.sol`: ML-DSA-87 guardian vault. Withdrawals verify the guardian signature through the pqcVerify precompile (0xa01) against the key read from pqcKeyStatus (0xa02) on every withdrawal, so on-chain key rotation is followed automatically. Based on the official Workshop 2 vault example (Apache-2.0, credited in the file) with original zero guards. Tests in `contracts/test/QDayVault.t.sol`, deploy script in `contracts/script/QDayVault.s.sol`.
-- `agent/agent.mjs`: bill paying agent CLI with a working local checker (allowlist, invoice hash, limits) and selftest. Chain signing and submission follow the official Workshop 2 agent example and need funded testnet accounts.
+- `agent/agent.mjs`: bill paying agent CLI. Local `check` and `selftest` need no dependencies. Chain commands (`init`, `owner-init`, `whoami`, `balance`, `register`, `link`, `rules`, `pay`, `run`, `revoke`) use the QoreChain SDK loaded lazily and follow the official Workshop 2 agent example (Apache-2.0, credited in the file). Keys live in `~/.config/qday/*.env` with 0600 permissions, never in this repo. In `run`, the vendor allowlist and invoice hash are checked before signing (REFUSED BY AGENT, never signed); value and daily refusals come from the chain (REFUSED BY THE CHAIN), because `pay` deliberately has no limit check.
 - `scripts/verify-demo.mjs`: read-only verifier. Fetches each demo transaction from the public testnet REST endpoint and prints code, PQCHybridSignature presence, and pqc_hybrid_verify status.
 
 ## Demo flow
@@ -55,7 +55,7 @@ Recorded in `docs/addresses.md` as the build progresses. No secrets are stored i
 
 Built during QoreChain Developer Fest. Official QoreChain kits, SDKs, and Workshop examples are credited here and in the code they inform: https://github.com/qorechain/build-before-qday
 
-The vault contract, its first eight tests, and the deploy script are adapted from the official Workshop 2 example `01-qday-vault` (Apache-2.0) with original extensions marked in the files. `lib/forge-std` is the Foundry test library under its own licenses.
+The vault contract, its first eight tests, and the deploy script are adapted from the official Workshop 2 example `01-qday-vault` (Apache-2.0) with original extensions marked in the files. The agent chain flow is adapted from the official Workshop 2 example `02-pq-agent` (Apache-2.0) with original allowlist, invoice-hash, and labelling layers marked in the file. `lib/forge-std` is the Foundry test library under its own licenses.
 
 ## License
 
