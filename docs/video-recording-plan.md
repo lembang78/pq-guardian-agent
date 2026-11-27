@@ -18,6 +18,7 @@ take per segment, cuts between segments only.
 node -v          # must be v22+
 pnpm -v
 git --version
+forge --version  # must answer; dry-run now fails loudly if forge is missing
 git clone https://github.com/lembang78/pq-guardian-agent.git
 cd pq-guardian-agent
 pnpm install

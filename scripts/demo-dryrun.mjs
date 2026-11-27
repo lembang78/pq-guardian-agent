@@ -14,11 +14,14 @@ function banner(time, title) {
   console.log(`\n=== [${time}] ${title} ===`);
 }
 
+let skipped = [];
+
 function run(label, command, args, { optional = false } = {}) {
   console.log(`$ ${command} ${args.join(" ")}`);
   const r = spawnSync(command, args, { stdio: "inherit", shell: process.platform === "win32" });
   if (r.error && optional) {
-    console.log(`(skipped: ${label} not available on this machine)`);
+    console.log(`WARNING: ${label} skipped - '${command}' not found on PATH. This segment is NOT verified.`);
+    skipped.push(label);
     return true;
   }
   if (r.status !== 0) {
@@ -68,5 +71,14 @@ console.log("Live command for recording day: node scripts/verify-demo.mjs <HASH>
 await pause();
 
 banner("2:45-3:00", "Close (show docs/addresses.md and the repository)");
-console.log(ok ? "\nDry run finished: all local segments passed." : "\nDry run finished WITH FAILURES above.");
-process.exit(ok ? 0 : 1);
+if (!ok) {
+  console.log("\nDry run finished WITH FAILURES above.");
+  process.exit(1);
+}
+if (skipped.length > 0) {
+  console.log(`\nDry run INCOMPLETE: skipped segment(s): ${skipped.join(", ")}.`);
+  console.log("Install the missing tool (for forge: Foundry, https://getfoundry.sh), confirm 'forge --version' answers, then re-run. Do not record yet.");
+  process.exit(1);
+}
+console.log("\nDry run finished: all local segments passed.");
+process.exit(0);
