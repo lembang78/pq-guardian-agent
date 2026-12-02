@@ -29,6 +29,8 @@ Components:
 
 ## Demo flow
 
+Video (2:28, evidence walkthrough): https://youtu.be/hYndPuNmRVU
+
 1. Owner funds, registers the PQ key, links the agent at 1 QOR per payment, 3 QOR per day, 24 hour expiry.
 2. Agent pays hosting 0.8 QOR to an allowlisted vendor. Paid.
 3. Agent tries a foreign invoice of 5 QOR. Refused by the chain for the per payment limit.

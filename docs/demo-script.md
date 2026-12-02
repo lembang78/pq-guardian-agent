@@ -231,6 +231,6 @@ QoreChain Diana testnet, based on the official Workshop 2 examples
 tests, and verification tooling.
 
 Repository: [public GitHub URL]
-Video: [video URL]
+Video: https://youtu.be/hYndPuNmRVU
 Testnet addresses: owner [qor1...], gas wallet [qor1...], vault [0x...]
 AI-native: [yes with AI_USAGE.md / no]

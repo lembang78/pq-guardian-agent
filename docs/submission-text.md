@@ -138,7 +138,7 @@ node agent/agent.mjs revoke
 ## Links and addresses (fill after the funded run)
 
 - Repository: https://github.com/lembang78/pq-guardian-agent
-- Video (max 3 minutes): [video URL]
+- Video (max 3 minutes): https://youtu.be/hYndPuNmRVU
 - Cover image: docs/cover.png in the repository
 - Owner testnet address (qor1): qor1hvk58md7uj4au252xzye5peyxgm74x6px5j742
 - Owner EVM address (0x): 0xbB2D43edBee4Abde2A8A30899A07243237ea9B41
@@ -176,7 +176,7 @@ Foundry test library under its own licenses.
 ## Before you press submit
 
 - [ ] Repository is public, README renders, cover image shows
-- [ ] Video is at most 3:00, link opens without login
+- [x] Video is at most 3:00, link opens without login (2:28, Unlisted, verified 2026-12-02)
 - [ ] docs/addresses.md filled with real hashes, no secrets anywhere
 - [ ] Submission form category: Post-Quantum AI Agents
 - [ ] AI-native ticked only with complete AI_USAGE.md
