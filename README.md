@@ -2,6 +2,10 @@
 
 ![PQ Guardian Agent cover](docs/cover.png)
 
+[![Built on QoreChain](https://build.qorechain.io/badge/pq-guardian-agent.svg)](https://build.qorechain.io/p/pq-guardian-agent)
+
+Project page: https://build.qorechain.io/p/pq-guardian-agent · Video: https://youtu.be/hYndPuNmRVU
+
 Track: Post-Quantum AI Agents (Advanced A), QoreChain Developer Fest, Build Before Q-Day.
 Network: QoreChain Diana testnet only. Throwaway testnet accounts only.
 
