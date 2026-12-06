@@ -4,7 +4,9 @@
 
 [![Built on QoreChain](https://build.qorechain.io/badge/pq-guardian-agent.svg)](https://build.qorechain.io/p/pq-guardian-agent)
 
-Project page: https://build.qorechain.io/p/pq-guardian-agent · Video: https://youtu.be/hYndPuNmRVU
+Project page: https://build.qorechain.io/p/pq-guardian-agent · Demo video: https://youtu.be/hYndPuNmRVU · Story video (Indonesian): https://youtu.be/sjCInicNFII
+
+People's Choice voting is open 6–15 December 2026 — votes are cast on the project page above.
 
 Track: Post-Quantum AI Agents (Advanced A), QoreChain Developer Fest, Build Before Q-Day.
 Network: QoreChain Diana testnet only. Throwaway testnet accounts only.
